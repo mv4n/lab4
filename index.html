@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №4 — Варіант 5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="main-header">
+    <div class="container header-content">
+        <div class="student-badge">
+            <span class="group-tag">Група ТР-52</span>
+            <span class="student-name">Мовчан Захар</span>
+        </div>
+        <h1 class="variant-title">РОБОТА З ОБ'ЄКТАМИ: ВЛАСТИВОСТІ, МЕТОДИ, THIS</h1>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Екран 1: Вхід -->
+    <section id="start-screen" class="card">
+        <h2>Початок тестування</h2>
+        <p class="subtitle">Введіть ваші дані та оберіть рівень складності (10 випадкових питань із 15).</p>
+
+        <form id="user-form" novalidate>
+            <div class="form-group">
+                <label for="userName">Ім'я та прізвище *</label>
+                <input type="text" id="userName" name="userName" placeholder="Захар Мовчан" required minlength="2">
+                <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="userGroup">Навчальна група *</label>
+                <input type="text" id="userGroup" name="userGroup" placeholder="ТР-52" required pattern="^[А-ЯІЇЄҐа-яіїєґA-Za-z]{2,4}-\d{2}$">
+                <span class="error-msg" id="groupError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="difficulty">Рівень складності *</label>
+                <select id="difficulty" name="difficulty" required>
+                    <option value="">-- Оберіть рівень --</option>
+                    <option value="beginner">Початковий</option>
+                    <option value="intermediate">Середній</option>
+                    <option value="advanced">Складний</option>
+                </select>
+                <span class="error-msg" id="diffError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Розпочати тест</button>
+        </form>
+
+        <div id="history-section" class="history-box hidden">
+            <div class="history-header">
+                <h3>Останні результати (localStorage)</h3>
+                <button type="button" id="clear-history-btn" class="btn btn-small btn-danger">Очистити</button>
+            </div>
+            <ul id="history-list"></ul>
+        </div>
+    </section>
+
+    <!-- Екран 2: Усі 10 питань на одній сторінці -->
+    <section id="quiz-screen" class="card hidden">
+        <div class="quiz-top-bar">
+            <div id="active-user-info"></div>
+            <span>Усього питань: <strong>10</strong></span>
+        </div>
+
+        <form id="quiz-form">
+            <div id="questions-list"></div>
+
+            <div class="quiz-controls">
+                <button type="submit" class="btn btn-success">Завершити тест</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Екран 3: Результати -->
+    <section id="result-screen" class="card hidden">
+        <h2>Результати тестування</h2>
+        <div id="result-summary" class="result-summary"></div>
+        <div id="detailed-review" class="detailed-review"></div>
+        <button type="button" id="restart-btn" class="btn btn-primary">Пройти ще раз</button>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <div class="container">
+        <p>Лабораторна робота №4 • Варіант 5 • 2026</p>
+    </div>
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>
